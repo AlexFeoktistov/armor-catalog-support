@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Armor Catalog - offline parts catalog, search, user databases, request analysis and document export.">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <title>Armor Catalog | Support</title>
+  <style>
+    :root {
+      --ink: #171b12;
+      --paper: #f5e6bc;
+      --paper-2: #fff7df;
+      --green: #2f5c35;
+      --green-dark: #173d27;
+      --gold: #bd8a32;
+      --gold-light: #e4c070;
+      --red: #9d3725;
+      --line: rgba(89, 58, 17, .3);
+      --shadow: 0 18px 44px rgba(35, 26, 8, .2);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(15, 29, 19, .62), rgba(15, 29, 19, .85)),
+        url("assets/master-background.png") center top / cover fixed;
+      font: 16px/1.55 Georgia, "Times New Roman", serif;
+    }
+    a { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(20, 32, 18, .93); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(228, 192, 112, .36);
+    }
+    .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 66px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #fff7df; text-decoration: none; font-family: "American Typewriter", Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: .02em; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.36); }
+    .languages { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .languages button { border: 1px solid rgba(228,192,112,.55); background: transparent; color: #f9e9ba; border-radius: 999px; padding: 6px 11px; cursor: pointer; font: 700 12px/1 Arial, sans-serif; }
+    .languages button[aria-pressed="true"] { background: var(--gold); color: #1d180d; border-color: var(--gold-light); }
+
+    .hero { padding: clamp(48px, 8vw, 104px) 0 64px; color: #fff7df; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 7vw, 90px); align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--gold-light); font: 700 13px/1 Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--gold); }
+    h1, h2, h3 { margin: 0; font-family: "American Typewriter", Georgia, serif; line-height: 1.05; }
+    h1 { font-size: clamp(48px, 8vw, 90px); letter-spacing: -.04em; }
+    .hero p { max-width: 620px; margin: 22px 0 28px; font-size: clamp(18px, 2vw, 22px); color: #f3e6c6; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 45px; padding: 11px 17px; border-radius: 12px; text-decoration: none; font: 700 14px/1 Arial, sans-serif; transition: transform .2s ease, box-shadow .2s ease; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+    .button.main { color: #102015; background: linear-gradient(135deg, #e6c273, #bd8a32); }
+    .button.secondary { color: #fff7df; border: 1px solid rgba(255,247,223,.52); background: rgba(255,255,255,.06); }
+    .app-card { position: relative; min-height: 370px; display: grid; place-items: center; isolation: isolate; }
+    .app-card::before { content: ""; position: absolute; inset: 6% 5%; z-index: -1; border-radius: 38px; background: linear-gradient(145deg, rgba(250,225,161,.22), rgba(54,83,40,.46)); border: 1px solid rgba(229,192,112,.35); transform: rotate(4deg); }
+    .app-card img { width: min(70%, 300px); aspect-ratio: 1; border-radius: 27%; box-shadow: 0 28px 48px rgba(0,0,0,.38); animation: float 5s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-10px) rotate(-1deg); } }
+
+    .paper { background: var(--paper); box-shadow: 0 -16px 48px rgba(0,0,0,.26); }
+    section.content { padding: 78px 0; }
+    .section-head { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(32px, 5vw, 52px); color: var(--green-dark); }
+    .section-head p { max-width: 520px; margin: 0; color: #5a482b; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 17px; }
+    .catalog-card { position: relative; overflow: hidden; min-height: 228px; border: 1px solid var(--line); border-radius: 18px; background: #201c11; box-shadow: 0 8px 18px rgba(78,51,12,.14); }
+    .catalog-card img { width: 100%; height: 100%; min-height: 228px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .catalog-card:hover img { transform: scale(1.045); }
+    .catalog-card .veil { position:absolute; inset: auto 0 0; padding: 36px 17px 16px; background: linear-gradient(transparent, rgba(12,16,10,.92)); color: #fff7df; }
+    .catalog-card strong { display: block; font-family: "American Typewriter", Georgia, serif; font-size: 23px; }
+    .catalog-card span { display: block; font: 700 12px/1.3 Arial, sans-serif; color: #e8c36e; text-transform: uppercase; letter-spacing: .08em; margin-top: 5px; }
+    .catalog-card.developing::after { content: attr(data-developing); position: absolute; top: 16px; right: -45px; transform: rotate(39deg); padding: 7px 48px; background: repeating-linear-gradient(45deg, #f4c344 0 12px, #171b12 12px 24px); color: #16150e; font: 800 10px/1 Arial,sans-serif; letter-spacing: .05em; }
+
+    .feature-wrap { background: #e8cf91; }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .feature { position: relative; min-height: 164px; padding: 22px 24px 20px 82px; background: rgba(255,248,224,.67); border: 1px solid var(--line); border-radius: 16px; }
+    .feature::before { position:absolute; left: 22px; top: 23px; width: 40px; height: 40px; display:grid; place-items:center; border-radius: 12px; color:#fff5d5; background:var(--green); font:700 19px/1 Arial,sans-serif; }
+    .feature[data-symbol="search"]::before { content:"⌕"; }
+    .feature[data-symbol="cards"]::before { content:"▤"; }
+    .feature[data-symbol="stock"]::before { content:"◈"; }
+    .feature[data-symbol="request"]::before { content:"✓"; }
+    .feature[data-symbol="export"]::before { content:"⇧"; }
+    .feature[data-symbol="offline"]::before { content:"◌"; }
+    .feature h3 { font-size: 22px; color: var(--green-dark); margin-bottom: 8px; }
+    .feature p { margin: 0; color: #4c3d25; }
+
+    .interface { background: linear-gradient(180deg, #f5e6bc, #dac284); }
+    .phone-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; }
+    .phone { position: relative; overflow: hidden; min-height: 490px; padding: 14px 11px; border: 8px solid #162018; border-radius: 34px; color: #fcf3d9; background: linear-gradient(160deg, #293b22, #101912); box-shadow: var(--shadow); }
+    .phone::before { content:""; display:block; width: 42%; height: 19px; margin: 0 auto 13px; border-radius: 0 0 12px 12px; background:#050805; }
+    .screen-title { text-align:center; color:#f1d494; font:700 13px/1.2 "American Typewriter", Georgia, serif; letter-spacing:.04em; }
+    .screen-subtitle { margin: 12px 5px; text-align:center; font: 12px/1.35 Arial,sans-serif; color:#d9e2cf; }
+    .mini-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:7px; padding: 0 3px; }
+    .mini-grid img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px; border:1px solid rgba(241,212,148,.48); }
+    .search-box { margin: 14px 8px 10px; padding: 10px; border: 1px solid rgba(241,212,148,.6); border-radius: 10px; color:#e6c36e; background:rgba(0,0,0,.24); font: 12px Arial,sans-serif; }
+    .result { margin: 8px; padding: 11px; border: 1px solid rgba(241,212,148,.3); border-radius: 10px; background:rgba(255,248,224,.1); }
+    .result b { display:block; font:700 12px/1.25 Arial,sans-serif; color:#fff6da; }
+    .result span { display:block; margin-top:4px; color:#e7c36b; font:11px/1.3 Arial,sans-serif; }
+    .stock-row { display:flex; gap:8px; align-items:center; margin: 8px; padding:10px; border-radius:10px; background:rgba(255,248,224,.12); font: 12px/1.25 Arial,sans-serif; }
+    .dot { width:12px; height:12px; flex:0 0 auto; border-radius:50%; background:#4fb160; box-shadow:0 0 0 3px rgba(79,177,96,.18); }
+    .sheet { margin: 12px 8px; padding: 11px; border-radius:10px; background:#f7e9c1; color:#2c321e; font:12px/1.35 Arial,sans-serif; }
+    .sheet b { color:#244b2d; }
+    .bottom-nav { position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-around; padding:12px 6px 14px; background:rgba(8,16,8,.88); color:#fff4d7; font: 9px Arial,sans-serif; }
+    .caption { margin: 16px 0 0; color:#5a482b; text-align:center; font: 700 14px/1.4 Arial,sans-serif; }
+
+    .support { background: #1a2a19; color: #fff7df; }
+    .support-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap:24px; }
+    .support h2 { font-size: clamp(32px, 5vw, 50px); }
+    .support p { color:#e8dfc9; }
+    .support-card { padding:24px; border:1px solid rgba(228,192,112,.42); border-radius:18px; background:rgba(255,255,255,.06); }
+    .support-card h3 { color:#f0cc73; font-size:22px; margin-bottom:8px; }
+    .support-card a { color:#fff0b8; }
+    footer { padding:20px 0; color:#d8d0bd; background:#111a10; font:12px/1.5 Arial,sans-serif; }
+
+    @media (max-width: 780px) {
+      .hero-grid, .support-grid { grid-template-columns: 1fr; }
+      .app-card { min-height: 270px; }
+      .app-card img { width: 200px; }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .phone-grid { grid-template-columns: 1fr; max-width: 330px; margin: 0 auto; }
+      .phone { min-height: 520px; }
+      .section-head { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .shell { width: min(100% - 22px, 1120px); }
+      .topbar-in { min-height: 60px; }
+      .brand { font-size: 16px; gap:8px; }
+      .brand img { width:36px; height:36px; }
+      .languages button { padding:5px 8px; font-size:10px; }
+      .catalog-grid, .feature-grid { grid-template-columns: 1fr; }
+      .catalog-card, .catalog-card img { min-height: 214px; }
+      section.content { padding: 54px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell topbar-in">
+      <a class="brand" href="#top"><img src="assets/app-icon.png" alt="Armor Catalog"><span>Armor Catalog</span></a>
+      <div class="languages" role="group" aria-label="Language selector">
+        <button type="button" data-lang="uk" aria-pressed="true">Українська</button>
+        <button type="button" data-lang="ru" aria-pressed="false">Русский</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="heroEyebrow"></div>
+          <h1>Armor Catalog</h1>
+          <p data-i18n="heroText"></p>
+          <div class="actions">
+            <a class="button main" href="#catalogs" data-i18n="heroPrimary"></a>
+            <a class="button secondary" href="#support" data-i18n="heroSecondary"></a>
+          </div>
+        </div>
+        <div class="app-card"><img src="assets/app-icon.png" alt="Armor Catalog app icon"></div>
+      </div>
+    </section>
+
+    <div class="paper">
+      <section class="content" id="catalogs">
+        <div class="shell">
+          <div class="section-head"><h2 data-i18n="catalogTitle"></h2><p data-i18n="catalogLead"></p></div>
+          <div class="catalog-grid">
+            <article class="catalog-card"><img src="assets/catalog-t64.png" alt="T-64"><div class="veil"><strong>T-64</strong><span data-i18n="catalogAvailable"></span></div></article>
+            <article class="catalog-card"><img src="assets/catalog-t72.jpg" alt="T-72"><div class="veil"><strong>T-72</strong><span data-i18n="catalogAvailable"></span></div></article>
+            <article class="catalog-card"><img src="assets/catalog-t80.jpg" alt="T-80"><div class="veil"><strong>T-80</strong><span data-i18n="catalogAvailable"></span></div></article>
+            <article class="catalog-card"><img src="assets/catalog-bmp.jpg" alt="BMP"><div class="veil"><strong data-i18n="bmpTitle"></strong><span data-i18n="catalogAvailable"></span></div></article>
+            <article class="catalog-card"><img src="assets/catalog-m113.jpg" alt="M113"><div class="veil"><strong>M113</strong><span data-i18n="catalogAvailable"></span></div></article>
+            <article class="catalog-card developing" data-developing=""><img src="assets/catalog-mtlb.jpg" alt="MT-LB"><div class="veil"><strong data-i18n="mtlbTitle"></strong><span data-i18n="catalogDeveloping"></span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content feature-wrap" id="features">
+        <div class="shell">
+          <div class="section-head"><h2 data-i18n="featureTitle"></h2><p data-i18n="featureLead"></p></div>
+          <div class="feature-grid">
+            <article class="feature" data-symbol="search"><h3 data-i18n="fSearchTitle"></h3><p data-i18n="fSearchText"></p></article>
+            <article class="feature" data-symbol="cards"><h3 data-i18n="fCardsTitle"></h3><p data-i18n="fCardsText"></p></article>
+            <article class="feature" data-symbol="stock"><h3 data-i18n="fStockTitle"></h3><p data-i18n="fStockText"></p></article>
+            <article class="feature" data-symbol="request"><h3 data-i18n="fRequestsTitle"></h3><p data-i18n="fRequestsText"></p></article>
+            <article class="feature" data-symbol="export"><h3 data-i18n="fExportTitle"></h3><p data-i18n="fExportText"></p></article>
+            <article class="feature" data-symbol="offline"><h3 data-i18n="fOfflineTitle"></h3><p data-i18n="fOfflineText"></p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content interface" id="interface">
+        <div class="shell">
+          <div class="section-head"><h2 data-i18n="interfaceTitle"></h2><p data-i18n="interfaceLead"></p></div>
+          <div class="phone-grid">
+            <div><div class="phone"><div class="screen-title" data-i18n="screenCatalog"></div><div class="screen-subtitle" data-i18n="screenCatalogText"></div><div class="mini-grid"><img src="assets/catalog-t64.png" alt="T-64"><img src="assets/catalog-t80.jpg" alt="T-80"><img src="assets/catalog-t72.jpg" alt="T-72"><img src="assets/catalog-bmp.jpg" alt="BMP"></div><div class="bottom-nav" data-i18n="phoneNav"></div></div><p class="caption" data-i18n="captionCatalog"></p></div>
+            <div><div class="phone"><div class="screen-title" data-i18n="screenSearch"></div><div class="search-box" data-i18n="searchPlaceholder"></div><div class="result"><b data-i18n="demoPart"></b><span data-i18n="demoDesignation"></span></div><div class="result"><b data-i18n="demoMatch"></b><span data-i18n="demoMatchText"></span></div><div class="bottom-nav" data-i18n="phoneNav"></div></div><p class="caption" data-i18n="captionSearch"></p></div>
+            <div><div class="phone"><div class="screen-title" data-i18n="screenDatabase"></div><div class="sheet"><b data-i18n="demoWarehouse"></b><br><span data-i18n="demoWarehouseText"></span></div><div class="stock-row"><span class="dot"></span><span data-i18n="demoInStock"></span></div><div class="sheet"><b data-i18n="demoRequest"></b><br><span data-i18n="demoRequestText"></span></div><div class="bottom-nav" data-i18n="phoneNav"></div></div><p class="caption" data-i18n="captionDatabase"></p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="content support" id="support">
+      <div class="shell support-grid">
+        <div><div class="eyebrow" data-i18n="supportEyebrow"></div><h2 data-i18n="supportTitle"></h2><p data-i18n="supportLead"></p></div>
+        <div class="support-card"><h3 data-i18n="supportCardTitle"></h3><p><a href="mailto:alexeyfeoktistov1@gmail.com">alexeyfeoktistov1@gmail.com</a><br><a href="https://t.me/katalog_detaley">Telegram @katalog_detaley</a></p><p data-i18n="supportHint"></p><p><a href="privacy.html" data-i18n="privacyLink"></a><br><a href="Armor_Catalog_User_License_Agreement_bilingual.docx" data-i18n="licenseLink"></a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="shell">Armor Catalog <span aria-hidden="true">·</span> <span data-i18n="footer"></span></div></footer>
+
+  <script>
+    const copy = {
+      uk: {
+        heroEyebrow: "Електронний довідник деталей", heroText: "Каталоги бронетехніки, пошук деталей, власні складські бази та аналіз заявок - в одному офлайн-застосунку.", heroPrimary: "Переглянути каталоги", heroSecondary: "Підтримка", catalogTitle: "Каталоги техніки", catalogLead: "Працюйте з деталями Т-64, Т-72, Т-80, БМП та M113. Нові каталоги додаються поступово.", catalogAvailable: "Доступно в застосунку", catalogDeveloping: "У розробці", bmpTitle: "БМП", mtlbTitle: "МТ-ЛБ", featureTitle: "Усе для роботи з номенклатурою", featureLead: "Armor Catalog поєднує довідкові дані, локальні облікові списки та інструменти для щоденних заявок.", fSearchTitle:"Пошук деталей", fSearchText:"Пошук за найменуванням, позначенням, складальним номером або NSN. Результати показують збіги між каталогами.", fCardsTitle:"Картки деталей", fCardsText:"Переглядайте характеристики, адресу групи, рисунка і позиції, а також переходьте до пов'язаних деталей.", fStockTitle:"Власна база", fStockText:"Імпортуйте Excel-списки запчастин, аналізуйте їх та бачте наявність просто в картці деталі.", fRequestsTitle:"Заявки", fRequestsText:"Завантажуйте вхідні заявки, перевіряйте забезпечення зі складів і формуйте власні списки потреб.", fExportTitle:"Документи", fExportText:"Створюйте заяви, звіти й аналітику в PDF, Excel або Word для подальшого передавання.", fOfflineTitle:"Робота офлайн", fOfflineText:"Каталоги та додані користувачем дані працюють локально на пристрої без облікового запису.", interfaceTitle:"Як це виглядає", interfaceLead:"Єдиний стиль інтерфейсу від каталогу до аналізу складу: зрозуміло на великому iPhone і на компактному екрані.", screenCatalog:"КАТАЛОГИ ДЕТАЛЕЙ", screenCatalogText:"Оберіть тип техніки та розділ каталогу", screenSearch:"ПОШУК", screenDatabase:"БАЗА / ЗАЯВКИ", searchPlaceholder:"Введіть код, позначення або NSN", demoPart:"ВАЛ ПРИВОДУ", demoDesignation:"Позначення: 432.62.065-1", demoMatch:"ЗНАЙДЕНО ЗБІГ", demoMatchText:"Деталь є в інших каталогах", demoWarehouse:"Склад БТ РОЗОВКА", demoWarehouseText:"База деталей проаналізована", demoInStock:"В наявності: 24 од.", demoRequest:"Вхідна заявка", demoRequestText:"Аналіз потреб та забезпечення", phoneNav:"Каталог · Пошук · Мій список · База", captionCatalog:"Каталоги техніки", captionSearch:"Швидкий пошук і збіги", captionDatabase:"Бази та заявки", supportEyebrow:"Зв'язок із розробником", supportTitle:"Підтримка Armor Catalog", supportLead:"Якщо виникли питання щодо застосунку, підписки, відновлення покупок, імпорту Excel-файлів або звітів - напишіть нам.", supportCardTitle:"Контакти та документи", supportHint:"У зверненні вкажіть модель iPhone, версію iOS, версію застосунку та коротко опишіть проблему.", privacyLink:"Політика конфіденційності", licenseLink:"Ліцензійна угода користувача (DOCX)", footer:"Підтримка користувачів · Оновлено 20 червня 2026 року", developing:"У РОЗРОБЦІ"
+      },
+      ru: {
+        heroEyebrow: "Электронный справочник деталей", heroText: "Каталоги бронетехники, поиск деталей, собственные складские базы и анализ заявок - в одном офлайн-приложении.", heroPrimary: "Смотреть каталоги", heroSecondary: "Поддержка", catalogTitle: "Каталоги техники", catalogLead: "Работайте с деталями Т-64, Т-72, Т-80, БМП и M113. Новые каталоги добавляются постепенно.", catalogAvailable: "Доступно в приложении", catalogDeveloping: "В разработке", bmpTitle: "БМП", mtlbTitle: "МТ-ЛБ", featureTitle: "Всё для работы с номенклатурой", featureLead: "Armor Catalog объединяет справочные данные, локальные учётные списки и инструменты для ежедневных заявок.", fSearchTitle:"Поиск деталей", fSearchText:"Поиск по наименованию, обозначению, сборочному номеру или NSN. Результаты показывают совпадения между каталогами.", fCardsTitle:"Карточки деталей", fCardsText:"Просматривайте характеристики, адрес группы, рисунка и позиции, а также переходите к связанным деталям.", fStockTitle:"Своя база", fStockText:"Импортируйте Excel-списки запчастей, анализируйте их и видьте наличие прямо в карточке детали.", fRequestsTitle:"Заявки", fRequestsText:"Загружайте входящие заявки, проверяйте обеспечение со складов и формируйте собственные списки потребностей.", fExportTitle:"Документы", fExportText:"Создавайте заявки, отчеты и аналитику в PDF, Excel или Word для дальнейшей передачи.", fOfflineTitle:"Работа офлайн", fOfflineText:"Каталоги и добавленные пользователем данные работают локально на устройстве без учетной записи.", interfaceTitle:"Как это выглядит", interfaceLead:"Единый стиль интерфейса от каталога до анализа склада: понятно на большом iPhone и компактном экране.", screenCatalog:"КАТАЛОГИ ДЕТАЛЕЙ", screenCatalogText:"Выберите тип техники и раздел каталога", screenSearch:"ПОИСК", screenDatabase:"БАЗА / ЗАЯВКИ", searchPlaceholder:"Введите код, обозначение или NSN", demoPart:"ВАЛ ПРИВОДА", demoDesignation:"Обозначение: 432.62.065-1", demoMatch:"НАЙДЕНО СОВПАДЕНИЕ", demoMatchText:"Деталь есть в других каталогах", demoWarehouse:"Склад БТ РОЗОВКА", demoWarehouseText:"База деталей проанализирована", demoInStock:"В наличии: 24 шт.", demoRequest:"Входящая заявка", demoRequestText:"Анализ потребностей и обеспечения", phoneNav:"Каталог · Поиск · Мой список · База", captionCatalog:"Каталоги техники", captionSearch:"Быстрый поиск и совпадения", captionDatabase:"Базы и заявки", supportEyebrow:"Связь с разработчиком", supportTitle:"Поддержка Armor Catalog", supportLead:"Если возникли вопросы по приложению, подписке, восстановлению покупок, импорту Excel-файлов или отчетам - напишите нам.", supportCardTitle:"Контакты и документы", supportHint:"В обращении укажите модель iPhone, версию iOS, версию приложения и кратко опишите проблему.", privacyLink:"Политика конфиденциальности", licenseLink:"Лицензионное соглашение пользователя (DOCX)", footer:"Поддержка пользователей · Обновлено 20 июня 2026 года", developing:"В РАЗРАБОТКЕ"
+      },
+      en: {
+        heroEyebrow: "Electronic parts reference", heroText: "Armored vehicle catalogues, part search, user stock databases, and request analysis in one offline application.", heroPrimary: "Explore catalogues", heroSecondary: "Support", catalogTitle: "Vehicle catalogues", catalogLead: "Work with T-64, T-72, T-80, BMP and M113 parts. New catalogues are added over time.", catalogAvailable: "Available in the app", catalogDeveloping: "In development", bmpTitle: "BMP", mtlbTitle: "MT-LB", featureTitle: "Everything for parts work", featureLead: "Armor Catalog connects reference data, local working lists, and practical tools for everyday requests.", fSearchTitle:"Part search", fSearchText:"Search by name, designation, assembly number, or NSN. Results show matches between catalogues.", fCardsTitle:"Part cards", fCardsText:"View specifications, group, drawing and position addresses, then move directly to related parts.", fStockTitle:"User database", fStockText:"Import Excel parts lists, analyze them, and see stock availability inside a part card.", fRequestsTitle:"Requests", fRequestsText:"Import incoming requests, check warehouse coverage, and create your own requirement lists.", fExportTitle:"Documents", fExportText:"Generate requests, reports, and analysis as PDF, Excel, or Word files for sharing.", fOfflineTitle:"Offline work", fOfflineText:"Catalogues and user-added data work locally on the device without an account.", interfaceTitle:"Inside the app", interfaceLead:"A consistent interface from catalogue navigation to stock analysis: clear on a large iPhone and on a compact screen.", screenCatalog:"PARTS CATALOGUES", screenCatalogText:"Choose a vehicle type and a catalogue section", screenSearch:"SEARCH", screenDatabase:"DATABASE / REQUESTS", searchPlaceholder:"Enter code, designation, or NSN", demoPart:"DRIVE SHAFT", demoDesignation:"Designation: 432.62.065-1", demoMatch:"MATCH FOUND", demoMatchText:"The part appears in other catalogues", demoWarehouse:"BT ROZOVKA WAREHOUSE", demoWarehouseText:"Parts database analyzed", demoInStock:"In stock: 24 pcs.", demoRequest:"Incoming request", demoRequestText:"Requirement and coverage analysis", phoneNav:"Catalogues · Search · My list · Database", captionCatalog:"Vehicle catalogues", captionSearch:"Fast search and matches", captionDatabase:"Databases and requests", supportEyebrow:"Contact the developer", supportTitle:"Armor Catalog support", supportLead:"For questions about the app, subscription, purchase restoration, Excel import, or reports, please contact us.", supportCardTitle:"Contacts and documents", supportHint:"Please include your iPhone model, iOS version, app version, and a short description of the issue.", privacyLink:"Privacy policy", licenseLink:"End user license agreement (DOCX)", footer:"User support · Updated 20 June 2026", developing:"IN DEVELOPMENT"
+      }
+    };
+    function setLanguage(lang) {
+      const text = copy[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((node) => { node.textContent = text[node.dataset.i18n] || ''; });
+      document.querySelector('.catalog-card.developing').dataset.developing = text.developing;
+      document.querySelectorAll('[data-lang]').forEach((button) => button.setAttribute('aria-pressed', button.dataset.lang === lang ? 'true' : 'false'));
+      localStorage.setItem('armor-catalog-site-language', lang);
+    }
+    document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+    setLanguage(localStorage.getItem('armor-catalog-site-language') || 'uk');
+  </script>
+</body>
+</html>
