@@ -58,9 +58,21 @@
     .button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.25); }
     .button.main { color: #102015; background: linear-gradient(135deg, #e6c273, #bd8a32); }
     .button.secondary { color: #fff7df; border: 1px solid rgba(255,247,223,.52); background: rgba(255,255,255,.06); }
-    .app-card { position: relative; min-height: 370px; display: grid; place-items: center; isolation: isolate; }
-    .app-card::before { content: ""; position: absolute; inset: 6% 5%; z-index: -1; border-radius: 38px; background: linear-gradient(145deg, rgba(250,225,161,.22), rgba(54,83,40,.46)); border: 1px solid rgba(229,192,112,.35); transform: rotate(4deg); }
-    .app-card img { width: min(70%, 300px); aspect-ratio: 1; border-radius: 27%; box-shadow: 0 28px 48px rgba(0,0,0,.38); animation: float 5s ease-in-out infinite; }
+    .app-card { position: relative; min-height: 340px; display: grid; place-items: center; isolation: isolate; }
+    .app-card::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(82%, 360px);
+      aspect-ratio: 1.45;
+      z-index: -1;
+      border-radius: 32px;
+      background: linear-gradient(145deg, rgba(250,225,161,.22), rgba(54,83,40,.46));
+      border: 1px solid rgba(229,192,112,.35);
+      transform: translate(-50%, -48%) rotate(4deg);
+    }
+    .app-card img { width: min(68%, 290px); aspect-ratio: 1; border-radius: 27%; box-shadow: 0 28px 48px rgba(0,0,0,.38); animation: float 5s ease-in-out infinite; }
     @keyframes float { 50% { transform: translateY(-10px) rotate(-1deg); } }
 
     .paper { background: var(--paper); box-shadow: 0 -16px 48px rgba(0,0,0,.26); }
@@ -124,7 +136,7 @@
 
     @media (max-width: 780px) {
       .hero-grid, .support-grid { grid-template-columns: 1fr; }
-      .app-card { min-height: 270px; }
+      .app-card { min-height: 250px; }
       .app-card img { width: 200px; }
       .catalog-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .phone-grid { grid-template-columns: 1fr; max-width: 330px; margin: 0 auto; }
